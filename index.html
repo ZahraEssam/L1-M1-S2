@@ -3,593 +3,977 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Zahra Essam">
-<title>Digital Learning Path</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;800;900&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>Logic & Conditions in Depth · L1·M1·S2</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy-2:#0B1A35;--navy-4:#162D56;
-  --s50:#F8FAFC;--s100:#F1F5F9;--s200:#E2E8F0;--s300:#CBD5E1;
-  --s400:#94A3B8;--s500:#64748B;--s800:#1E293B;--s900:#0F172A;
+  --ink:#0D1117; --ink-2:#1C2333; --ink-3:#2D3748;
+  --mist:#F7F9FC; --mist-2:#EEF2F8; --mist-3:#E2E8F4;
+  --rule:#D6DFEE; --dim:#7A8BA8;
+  --blue:#2563EB; --blue-lt:#EBF2FF; --blue-md:#BFCFFF;
+  --green:#059669; --green-lt:#E6F7F1;
+  --red:#DC2626; --red-lt:#FEF2F2;
+  --amber:#D97706; --amber-lt:#FEF9EE;
   --white:#FFFFFF;
-  --fh:'Tajawal',sans-serif;--fb:'Cairo',sans-serif;--fm:'IBM Plex Mono',monospace;
-  --r:12px;--r-lg:18px;--r-sm:8px;--r-xs:4px;
-  --sh-sm:0 1px 3px rgba(0,0,0,.06);--sh:0 4px 14px rgba(0,0,0,.09);
-  --tr:.2s cubic-bezier(.4,0,.2,1);
+  --fh:'Tajawal',sans-serif; --fm:'IBM Plex Mono',monospace;
+  --r:14px; --r-sm:8px; --r-xs:5px;
+  --sh:0 2px 12px rgba(37,99,235,.08);
+  --sh-lg:0 8px 32px rgba(37,99,235,.14);
+  --tr:.22s cubic-bezier(.4,0,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:16px;scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--s50);color:var(--s800);min-height:100vh;-webkit-font-smoothing:antialiased;}
-a{text-decoration:none;color:inherit}
-button{font-family:var(--fb);cursor:pointer;border:none;background:none}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--s100)}::-webkit-scrollbar-thumb{background:var(--s300);border-radius:3px}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--fh);background:var(--ink);color:var(--ink);-webkit-font-smoothing:antialiased;}
 
-.page{max-width:960px;margin:0 auto;padding:0 24px 80px;}
+/* ── SHELL ── */
+.pres{width:100vw;height:100vh;display:flex;flex-direction:column;position:relative;}
 
-/* HEADER */
-.site-header{padding:36px 0 28px;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;}
-.site-header::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--s200),transparent);}
-.logo-ring{width:72px;height:72px;background:linear-gradient(145deg,var(--navy-2),var(--navy-4));border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(99,102,241,.35);box-shadow:0 0 0 6px rgba(99,102,241,.07),0 8px 28px rgba(99,102,241,.2);position:relative;}
-.logo-ring svg{width:34px;height:34px;}
-.logo-ring::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.5px dashed rgba(165,180,252,.22);animation:spin 18s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg)}}
-.logo-name{font-family:var(--fm);font-size:10px;letter-spacing:4px;color:var(--s400);text-transform:uppercase;}
-.logo-title{font-family:var(--fh);font-size:22px;font-weight:800;color:var(--s900);text-align:center;line-height:1.2;letter-spacing:-.3px;}
-.logo-title span{color:#6366F1;}
-.curric-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--navy-2),var(--navy-4));color:var(--white);border:1px solid rgba(99,102,241,.3);border-radius:var(--r-lg);padding:11px 22px;font-family:var(--fh);font-size:14px;font-weight:700;transition:all var(--tr);box-shadow:0 4px 18px rgba(99,102,241,.2);}
-.curric-btn:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(99,102,241,.35);}
-.curric-btn svg{width:17px;height:17px;color:#a5b4fc;flex-shrink:0;}
-.curric-btn-inner{display:flex;flex-direction:column;gap:1px;}
+/* ── PROGRESS BAR ── */
+.pbar{height:3px;background:rgba(255,255,255,.08);flex-shrink:0;position:relative;}
+.pbar-fill{height:100%;background:var(--blue);transition:width .5s ease;width:0%;}
 
-/* PROGRESS */
-.prog-wrap{background:var(--white);border:1px solid var(--s200);border-radius:var(--r);padding:14px 20px;margin:28px 0 20px;display:flex;align-items:center;gap:16px;box-shadow:var(--sh-sm);}
-.prog-icon{width:36px;height:36px;border-radius:var(--r-sm);background:#EEF2FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.prog-icon svg{width:17px;height:17px;color:#6366F1;}
-.prog-info{flex:1;min-width:0;}
-.prog-title{font-family:var(--fh);font-size:13px;font-weight:800;color:var(--s900);}
-.prog-sub{font-size:11px;color:var(--s500);margin-top:2px;}
-.prog-track{width:180px;height:5px;background:var(--s100);border-radius:3px;overflow:hidden;flex-shrink:0;}
-.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#6366F1,#818cf8);transition:width .5s ease;}
-.prog-pct{font-family:var(--fm);font-size:12px;font-weight:700;color:#6366F1;flex-shrink:0;width:36px;text-align:center;}
-@media(max-width:580px){.prog-wrap{flex-wrap:wrap;}.prog-track{width:100%;order:4;}}
-
-/* EYEBROW */
-.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
-.ey-line{flex:1;height:1px;background:var(--s200);}
-.ey-text{font-family:var(--fm);font-size:10px;letter-spacing:3px;color:var(--s400);font-weight:700;white-space:nowrap;text-transform:uppercase;}
-
-/* LEGEND */
-.legend-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:20px;}
-.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--s500);font-family:var(--fm);}
-.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-
-/* TREE */
-.tree-root{background:var(--white);border:1px solid var(--s200);border-radius:var(--r-lg);box-shadow:var(--sh-sm);padding:20px;overflow:hidden;}
-.levels-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;}
-
-/* LEVEL COLUMN */
-.lv-col{display:flex;flex-direction:column;align-items:stretch;min-width:0;--c:#6366F1;}
-
-.lv-pill{
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:12px 8px 10px;border-radius:var(--r-sm);
-  border:1.5px solid var(--s200);background:var(--white);
-  cursor:pointer;position:relative;overflow:hidden;
-  transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);
-  width:100%;min-width:0;
+/* ── SLIDE AREA ── */
+.slides{flex:1;position:relative;overflow:hidden;}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease;
+  transform:translateY(12px);
 }
-.lv-pill::after{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:var(--c);opacity:.6;transition:opacity var(--tr);}
-.lv-pill:hover{border-color:var(--c);box-shadow:var(--sh);transform:translateY(-1px);}
-.lv-pill:hover::after,.lv-pill.on::after{opacity:1;}
-.lv-pill.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 4%,var(--white));}
+.slide.active{opacity:1;pointer-events:all;transform:none;}
+.slide.out{opacity:0;transform:translateY(-12px);}
 
-.lv-ico{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 10%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 20%,transparent);transition:all var(--tr);}
-.lv-ico svg{width:15px;height:15px;color:var(--c);}
-.lv-pill.on .lv-ico{background:var(--c);border-color:var(--c);}
-.lv-pill.on .lv-ico svg{color:#fff;}
-
-.lv-num{font-family:var(--fm);font-size:8px;letter-spacing:1.5px;font-weight:700;color:var(--c);text-transform:uppercase;}
-.lv-name{font-family:var(--fh);font-size:11.5px;font-weight:800;color:var(--s900);text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;}
-.lv-chev{width:12px;height:12px;color:var(--s400);transition:transform var(--tr);flex-shrink:0;}
-.lv-pill.on .lv-chev{transform:rotate(180deg);color:var(--c);}
-
-.lv-trunk{align-self:center;width:2px;height:12px;background:linear-gradient(to bottom,var(--c),transparent);border-radius:1px;display:none;flex-shrink:0;}
-.lv-col.on>.lv-trunk{display:block;}
-
-/* MODULES STACK */
-.mods-stack{display:none;flex-direction:column;width:100%;min-width:0;}
-.lv-col.on>.mods-stack{display:flex;animation:fd .22s ease both;}
-@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-
-/* MODULE */
-.mod-wrap{display:flex;flex-direction:column;align-items:stretch;min-width:0;}
-.mod-conn{align-self:center;width:2px;height:8px;background:color-mix(in srgb,var(--c) 28%,transparent);flex-shrink:0;}
-
-.mod-pill{
-  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  padding:8px 9px;border-radius:var(--r-xs);
-  border:1px solid var(--s200);background:var(--white);
-  cursor:pointer;transition:all var(--tr);
-  width:100%;min-width:0;overflow:hidden;position:relative;
+/* ── SLIDE INNER ── */
+.si{
+  flex:1;
+  display:flex;flex-direction:column;
+  padding:36px 56px 28px;
+  max-width:1060px;width:100%;margin:0 auto;
 }
-.mod-pill::before{content:'';position:absolute;top:0;right:0;bottom:0;width:2px;background:var(--c);opacity:0;transition:opacity var(--tr);}
-.mod-pill:hover::before,.mod-pill.on::before{opacity:1;}
-.mod-pill:hover{border-color:var(--s300);box-shadow:var(--sh-sm);}
-.mod-pill.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 4%,var(--white));}
+@media(max-width:820px){.si{padding:24px 24px 20px;}}
 
-.mod-header{display:flex;align-items:center;gap:5px;width:100%;min-width:0;}
-.mod-dot{width:5px;height:5px;border-radius:50%;background:var(--c);opacity:.4;flex-shrink:0;transition:opacity var(--tr);}
-.mod-pill.on .mod-dot{opacity:1;}
-.mod-name{font-size:10.5px;font-weight:700;color:var(--s800);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;}
-.mod-pill.on .mod-name{color:var(--c);}
-.mod-chev{width:10px;height:10px;color:var(--s400);transition:transform var(--tr);flex-shrink:0;}
-.mod-pill.on .mod-chev{transform:rotate(180deg);color:var(--c);}
-.mod-cnt{font-family:var(--fm);font-size:7.5px;color:var(--s400);padding-right:10px;}
-.mod-pill.on .mod-cnt{display:none;}
-
-.mod-trunk{align-self:center;width:2px;height:6px;background:color-mix(in srgb,var(--c) 20%,transparent);display:none;flex-shrink:0;}
-.mod-wrap.on>.mod-trunk{display:block;}
-
-/* SESSIONS */
-.ses-list{display:none;flex-direction:column;width:100%;min-width:0;position:relative;padding-bottom:4px;}
-.mod-wrap.on>.ses-list{display:flex;animation:fd .18s ease both;}
-.ses-list::before{content:'';position:absolute;right:calc(50% - 1px);top:0;bottom:4px;width:2px;background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 16%,transparent),transparent);pointer-events:none;border-radius:1px;}
-
-.ses-row{display:flex;flex-direction:column;align-items:center;gap:0;}
-.ses-node{height:8px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex-shrink:0;}
-.ses-dot{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 12%,transparent);flex-shrink:0;}
-.ses-dot.off{background:var(--s300);box-shadow:none;}
-
-/* Session card — dot on LEFT (west), text on right */
-.ses-card{
-  width:100%;min-width:0;
-  background:var(--white);border:1px solid var(--s200);border-radius:var(--r-xs);
-  padding:6px 8px;
-  display:flex;align-items:center;gap:6px;
-  /* dot is leftmost in LTR terms = visually on the left/west side */
-  flex-direction:row-reverse; /* in RTL this puts dot on the left (west) */
-  transition:all var(--tr);text-decoration:none;color:inherit;
-  position:relative;overflow:hidden;
+/* ── NAV BAR ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 56px 14px;
+  background:rgba(13,17,23,.96);
+  border-top:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;gap:12px;
+  backdrop-filter:blur(8px);
 }
-.ses-card::before{content:'';position:absolute;top:0;right:0;bottom:0;width:2px;background:var(--c);opacity:0;transition:opacity var(--tr);}
-a.ses-card:hover::before{opacity:1;}
-a.ses-card:hover{box-shadow:var(--sh-sm);border-color:var(--s300);}
-div.ses-card{opacity:.42;}
-
-/* dot indicator inside card — sits on the left (west) */
-.ses-card-dot{
-  width:5px;height:5px;border-radius:50%;flex-shrink:0;
-  background:var(--c);
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 12%,transparent);
+@media(max-width:820px){.nav{padding:10px 16px 12px;}}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.75);border-radius:var(--r-sm);
+  padding:8px 20px;font-family:var(--fh);font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all var(--tr);min-width:90px;justify-content:center;
 }
-div.ses-card .ses-card-dot{background:var(--s300);box-shadow:none;}
+.nav-btn:hover:not(:disabled){background:rgba(37,99,235,.3);border-color:var(--blue);color:#fff;}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed;}
+.nav-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+.nav-btn.primary:hover:not(:disabled){background:#1d4ed8;}
+.nav-meta{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.nav-counter{font-family:var(--fm);font-size:.78rem;color:rgba(255,255,255,.4);letter-spacing:.5px;}
+.nav-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:280px;}
+.nd{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.15);transition:all var(--tr);cursor:pointer;}
+.nd.done{background:rgba(37,99,235,.6);}
+.nd.cur{background:var(--blue);transform:scale(1.3);}
 
-.ses-body{flex:1;min-width:0;overflow:hidden;}
-.ses-n{font-family:var(--fm);font-size:7px;color:var(--s400);letter-spacing:.4px;line-height:1.2;}
-.ses-t{font-size:10px;font-weight:700;color:var(--s800);line-height:1.3;}
-div.ses-card .ses-t{color:var(--s400);}
+/* ── SLIDE TYPES ── */
 
-/* LEVEL SUMMARY */
-.lv-summary{display:none;flex-direction:column;gap:0;width:100%;min-width:0;}
-.lv-col.on>.lv-summary{display:flex;}
-.sum-conn{align-self:center;width:2px;height:8px;background:color-mix(in srgb,var(--c) 18%,transparent);flex-shrink:0;}
-.sum-label{font-family:var(--fm);font-size:7.5px;letter-spacing:1.5px;font-weight:700;color:var(--s400);text-transform:uppercase;text-align:center;padding:4px 0 3px;}
-.sum-badges{display:flex;gap:4px;width:100%;}
+/* COVER */
+.sl-cover{background:var(--ink);justify-content:center;}
+.sl-cover .si{justify-content:center;gap:20px;}
+.cover-tag{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;}
+.cover-tag span{background:var(--blue);width:28px;height:2px;border-radius:2px;display:inline-block;}
+.cover-title{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.5px;}
+.cover-title em{color:var(--blue);font-style:normal;}
+.cover-sub{font-size:1.1rem;color:var(--dim);max-width:520px;line-height:1.7;}
+.cover-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.cpill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:5px 14px;font-family:var(--fm);font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.5px;}
+.cover-line{width:48px;height:3px;background:var(--blue);border-radius:2px;margin-bottom:4px;}
 
-.bdg{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 3px;border-radius:var(--r-xs);border:1px solid;cursor:pointer;transition:all var(--tr);text-decoration:none;color:inherit;min-width:0;overflow:hidden;}
-.bdg:hover{transform:translateY(-1px);box-shadow:var(--sh-sm);}
-.bdg.mm{background:rgba(5,150,105,.05);border-color:rgba(5,150,105,.16);}
-.bdg.ex{background:rgba(217,119,6,.05);border-color:rgba(217,119,6,.16);}
-.bdg.off{opacity:.28;cursor:not-allowed;pointer-events:none;}
-.bdg-ico{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
-.bdg.mm .bdg-ico{background:rgba(5,150,105,.1);}
-.bdg.ex .bdg-ico{background:rgba(217,119,6,.1);}
-.bdg.mm .bdg-ico svg{color:#059669;width:9px;height:9px;}
-.bdg.ex .bdg-ico svg{color:#D97706;width:9px;height:9px;}
-.bdg-lbl{font-family:var(--fm);font-size:7px;letter-spacing:.2px;color:var(--s500);text-align:center;line-height:1.2;}
+/* CONTENT slides — white bg */
+.sl-content{background:var(--white);}
+.sl-content .si{gap:0;}
 
-/* NEXT HINT */
-.lv-next{display:none;margin-top:6px;padding:6px 8px;border-radius:var(--r-xs);background:color-mix(in srgb,var(--c) 5%,var(--white));border:1px dashed color-mix(in srgb,var(--c) 30%,transparent);font-family:var(--fm);font-size:7.5px;color:var(--s500);line-height:1.4;text-align:center;}
-.lv-col.on .lv-next{display:block;}
-.lv-next strong{color:var(--c);font-size:7.5px;}
+/* DARK slides */
+.sl-dark{background:var(--ink-2);}
+.sl-dark .si{gap:0;}
 
-/* FOOTER */
-.site-footer{padding:20px 0 10px;border-top:1px solid var(--s200);margin-top:40px;text-align:center;font-family:var(--fm);font-size:11px;letter-spacing:2.5px;color:var(--s400);}
+/* QUIZ slide */
+.sl-quiz{background:var(--mist);}
+
+/* ── SLIDE HEADER ── */
+.s-eyebrow{font-family:var(--fm);font-size:9px;letter-spacing:2.5px;color:var(--dim);text-transform:uppercase;margin-bottom:10px;}
+.s-eyebrow.light{color:rgba(165,180,252,.6);}
+.s-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:900;color:var(--ink);line-height:1.2;margin-bottom:8px;}
+.s-title.light{color:#fff;}
+.s-sub{font-size:.95rem;color:var(--dim);line-height:1.7;margin-bottom:22px;max-width:640px;}
+.s-sub.light{color:#8899BB;}
+.s-rule{height:1px;background:var(--rule);margin-bottom:22px;}
+.s-rule.dark{background:rgba(255,255,255,.08);}
+
+/* ── RECALL BOX ── */
+.recall{background:var(--blue-lt);border:1px solid var(--blue-md);border-radius:var(--r);padding:16px 20px;display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;}
+.recall-ico{width:30px;height:30px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.recall-ico svg{width:14px;height:14px;color:#fff;}
+.recall-body p{font-size:.88rem;color:var(--ink-2);line-height:1.65;}
+.recall-body strong{color:var(--blue);}
+
+/* ── DEF BOX ── */
+.def{background:var(--white);border:1px solid var(--rule);border-right:4px solid var(--blue);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);}
+.def-term{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.def-text{font-size:.92rem;color:var(--ink-2);line-height:1.7;}
+.def-text strong{color:var(--ink);}
+
+/* ── ANATOMY ── */
+.anatomy{display:flex;align-items:stretch;gap:0;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+.ana-part{flex:1;padding:18px 16px;text-align:center;background:var(--white);}
+.ana-part + .ana-part{border-right:1px solid var(--rule);}
+.ana-kw{font-family:var(--fm);font-size:1.4rem;font-weight:700;margin-bottom:6px;}
+.kw-if{color:var(--blue);} .kw-then{color:var(--green);} .kw-else{color:var(--amber);}
+.ana-name{font-size:.85rem;font-weight:800;color:var(--ink);margin-bottom:4px;}
+.ana-desc{font-size:.78rem;color:var(--dim);line-height:1.5;}
+.ana-arr{display:flex;align-items:center;justify-content:center;padding:0 4px;color:var(--dim);font-size:1rem;flex-shrink:0;}
+
+/* ── CODE BLOCK ── */
+.code{background:var(--ink);border-radius:var(--r-sm);padding:14px 18px;font-family:var(--fm);font-size:.82rem;line-height:2;overflow-x:auto;margin-bottom:10px;}
+.code.light{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.08);}
+.kw{color:#79B8FF;} .cd{color:#B5E8B0;} .ac{color:#FFC97D;} .cm{color:#6E8098;} .vl{color:#E8A0FF;}
+.ind1{padding-right:18px;display:block;} .ind2{padding-right:36px;display:block;}
+
+/* ── GRID LAYOUTS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;}
+@media(max-width:700px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+
+/* ── CARD ── */
+.card{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);}
+.card-tag{font-family:var(--fm);font-size:8.5px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.card-title{font-size:.95rem;font-weight:800;color:var(--ink);margin-bottom:5px;}
+.card-body{font-size:.83rem;color:var(--dim);line-height:1.6;}
+.card-code{background:var(--mist);border-radius:var(--r-xs);padding:8px 10px;font-family:var(--fm);font-size:.75rem;color:var(--ink-2);line-height:1.7;margin-top:8px;}
+
+/* ── DARK CARD ── */
+.dcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:16px 18px;}
+.dcard-label{font-family:var(--fm);font-size:8.5px;letter-spacing:1.5px;color:#79B8FF;text-transform:uppercase;margin-bottom:5px;}
+.dcard-title{font-size:.9rem;font-weight:800;color:#fff;margin-bottom:4px;}
+.dcard-body{font-size:.82rem;color:#8899BB;line-height:1.6;}
+
+/* ── OUTCOMES ── */
+.outs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.out{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:3px 10px;font-size:.78rem;font-weight:600;}
+.out.y{background:var(--green-lt);color:var(--green);}
+.out.n{background:var(--red-lt);color:var(--red);}
+.out.m{background:var(--amber-lt);color:var(--amber);}
+.out.b{background:var(--blue-lt);color:var(--blue);}
+
+/* ── EXAMPLE CARD ── */
+.excard{background:var(--white);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+.excard-head{background:var(--mist);border-bottom:1px solid var(--mist-3);padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.excard-num{font-family:var(--fm);font-size:8.5px;letter-spacing:1.5px;color:var(--dim);background:var(--white);border:1px solid var(--rule);border-radius:100px;padding:2px 10px;}
+.excard-title{font-size:.88rem;font-weight:700;color:var(--ink);}
+.excard-body{padding:14px 16px;}
+.excard-scenario{font-size:.83rem;color:var(--dim);line-height:1.6;margin-bottom:10px;}
+
+/* ── FLOW DIAGRAM ── */
+.flow{display:flex;align-items:center;gap:0;margin:12px 0;}
+.fbox{background:var(--blue-lt);border:1.5px solid var(--blue-md);border-radius:var(--r-sm);padding:10px 16px;font-size:.82rem;font-weight:700;color:var(--blue);text-align:center;min-width:80px;}
+.fbox.diamond{transform:rotate(0deg);background:var(--amber-lt);border-color:var(--amber);color:var(--amber);}
+.fbox.green{background:var(--green-lt);border-color:var(--green);color:var(--green);}
+.fbox.red{background:var(--red-lt);border-color:var(--red);color:var(--red);}
+.farr{font-family:var(--fm);font-size:.75rem;color:var(--dim);padding:0 8px;text-align:center;flex-shrink:0;}
+
+/* ── HIGHLIGHT ── */
+.hl{color:var(--blue);font-weight:700;}
+.hl-g{color:var(--green);font-weight:700;}
+.hl-a{color:var(--amber);font-weight:700;}
+
+/* ── CONCLUSION ── */
+.conc{background:var(--blue-lt);border:1px solid var(--blue-md);border-radius:var(--r);padding:20px 24px;}
+.conc-label{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;font-weight:700;margin-bottom:10px;}
+.conc-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.conc-list li{display:flex;gap:8px;font-size:.88rem;color:var(--ink-2);line-height:1.6;}
+.conc-list li::before{content:'→';color:var(--blue);font-family:var(--fm);flex-shrink:0;}
+
+/* ── QUIZ ── */
+.q-item{margin-bottom:22px;}
+.q-item:last-child{margin-bottom:0;}
+.q-text{font-size:.92rem;font-weight:700;color:var(--ink);line-height:1.55;margin-bottom:10px;display:flex;gap:8px;}
+.q-num{font-family:var(--fm);font-size:.78rem;color:var(--blue);background:var(--blue-lt);border-radius:100px;padding:2px 10px;flex-shrink:0;font-weight:700;height:fit-content;margin-top:1px;}
+.q-opts{display:flex;flex-direction:column;gap:6px;}
+.q-opt{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:var(--r-sm);border:1.5px solid var(--rule);background:var(--white);cursor:pointer;transition:all var(--tr);font-size:.85rem;color:var(--ink-2);user-select:none;}
+.q-opt:hover{border-color:var(--blue);background:var(--blue-lt);}
+.q-opt input{accent-color:var(--blue);width:14px;height:14px;flex-shrink:0;}
+.q-opt.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);}
+.q-opt.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);}
+.q-fb{margin-top:8px;font-size:.82rem;line-height:1.6;padding:8px 12px;border-radius:var(--r-xs);display:none;}
+.q-fb.show{display:block;}
+.q-fb.ok{background:var(--green-lt);color:var(--green);border:1px solid rgba(5,150,105,.2);}
+.q-fb.bad{background:var(--red-lt);color:var(--red);border:1px solid rgba(220,38,38,.2);}
+.q-submit{width:100%;margin-top:18px;background:var(--blue);color:#fff;border:none;border-radius:var(--r-sm);padding:13px;font-family:var(--fh);font-size:.95rem;font-weight:700;cursor:pointer;transition:all var(--tr);}
+.q-submit:hover{background:#1d4ed8;}
+.q-submit:disabled{background:var(--mist-3);color:var(--dim);cursor:not-allowed;}
+.score-box{margin-top:16px;padding:16px;border-radius:var(--r-sm);display:none;text-align:center;}
+.score-box.show{display:block;}
+.score-box.pass{background:var(--green-lt);border:1px solid rgba(5,150,105,.25);}
+.score-box.fail{background:var(--amber-lt);border:1px solid rgba(217,119,6,.25);}
+.score-num{font-family:var(--fm);font-size:2rem;font-weight:700;}
+.score-box.pass .score-num{color:var(--green);}
+.score-box.fail .score-num{color:var(--amber);}
+.score-msg{font-size:.88rem;margin-top:4px;color:var(--ink-2);}
+
+/* ── NEXT SESSION ── */
+.next-card{
+  display:flex;align-items:center;gap:16px;
+  border:1px dashed var(--rule);border-radius:var(--r);
+  padding:18px 22px;transition:all var(--tr);
+}
+.next-card:hover{border-color:var(--blue);background:var(--blue-lt);}
+.next-ico{width:38px;height:38px;border-radius:50%;background:var(--mist-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.next-ico svg{width:16px;height:16px;color:var(--blue);}
+.next-label{font-family:var(--fm);font-size:8.5px;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin-bottom:3px;}
+.next-title{font-size:.92rem;font-weight:800;color:var(--ink);}
+.next-desc{font-size:.8rem;color:var(--dim);margin-top:2px;line-height:1.5;}
+
+/* scrollable slide content */
+.scroll-content{flex:1;overflow-y:auto;padding-bottom:8px;}
+.scroll-content::-webkit-scrollbar{width:4px;}
+.scroll-content::-webkit-scrollbar-track{background:transparent;}
+.scroll-content::-webkit-scrollbar-thumb{background:var(--rule);border-radius:2px;}
 </style>
 </head>
 <body>
-<div class="page">
+<div class="pres">
 
-  <header class="site-header">
-    <div class="logo-ring">
-      <svg viewBox="0 0 36 36" fill="none" stroke="rgba(165,180,252,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="7" y="9" width="22" height="18" rx="4"/>
-        <circle cx="13.5" cy="18" r="2.5" fill="rgba(165,180,252,.4)" stroke="none"/>
-        <circle cx="22.5" cy="18" r="2.5" fill="rgba(165,180,252,.4)" stroke="none"/>
-        <path d="M13 24h10" stroke-width="1.5"/><path d="M18 9V6M14 6h8" stroke-width="1.5"/>
-        <path d="M7 22l-3 2M29 22l3 2"/>
-      </svg>
-    </div>
-    <div class="logo-name">BYTE · المرشد الرقمي</div>
-    <div class="logo-title">Digital Learning Path<br><span>مسار التعلم الرقمي</span></div>
-    <a href="https://zahraessam.github.io/Computer_Foundation_Book-V1/" target="_blank" rel="noopener" class="curric-btn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-      <div class="curric-btn-inner">
-        <span>Digital Textbook</span>
-        <span style="font-size:10px;font-weight:400;color:#a5b4fc;font-family:var(--fm)">الكتاب الرقمي الشامل</span>
+  <div class="pbar"><div class="pbar-fill" id="pbar"></div></div>
+
+  <div class="slides" id="slides">
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 0 — COVER
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-cover active">
+      <div class="si" style="justify-content:center;gap:18px;">
+        <div class="cover-line"></div>
+        <div class="cover-tag"><span></span>Level 1 · Module 1 · Session 2</div>
+        <h1 class="cover-title">Logic &amp;<br><em>Conditions</em><br>in Depth</h1>
+        <p class="cover-sub">إزاي الكمبيوتر بيقرر — من فكرة لأداة حقيقية</p>
+        <div class="cover-pills">
+          <span class="cpill">L1 · Computational Thinking</span>
+          <span class="cpill">يبني على S1 + Level 0</span>
+          <span class="cpill">يمهد لـ M2 · Problem Solving</span>
+          <span class="cpill">يمهد لـ Level 2 · Algorithms</span>
+        </div>
       </div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#a5b4fc"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
-  </header>
-
-  <div class="prog-wrap">
-    <div class="prog-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
     </div>
-    <div class="prog-info">
-      <div class="prog-title">Overall Progress</div>
-      <div class="prog-sub" id="prog-sub">Calculating...</div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 1 — RECALL
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">مراجعة سريعة</div>
+        <h2 class="s-title">وصلنا لفين؟</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <div class="g2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-tag">Level 0</div>
+              <div class="card-title">الكمبيوتر بينفذ تعليمات</div>
+              <div class="card-body">عرفنا إن في Input → Process → Output. الكمبيوتر مش بيفكر — بينفذ بس.</div>
+            </div>
+            <div class="card">
+              <div class="card-tag">S1 — الحصة اللي فاتت</div>
+              <div class="card-title">البرمجة والـ Logic والـ Problem Solving</div>
+              <div class="card-body">شوفنا الصورة الكبيرة — إن الـ Logic هي اللي بتخلي الكمبيوتر يقرر. دلوقتي هنفهم إزاي.</div>
+            </div>
+          </div>
+          <div class="recall">
+            <div class="recall-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="recall-body">
+              <p>السؤال اللي هنجاوبه النهارده: <strong>إزاي الكمبيوتر بيقرر بالظبط؟</strong><br>
+              مش هنحفظ قواعد — هنفهم طريقة تفكير.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-    <div class="prog-pct" id="prog-pct">0%</div>
-  </div>
 
-  <div class="eyebrow">
-    <div class="ey-line"></div>
-    <div class="ey-text">CURRICULUM MAP · خريطة المنهج</div>
-    <div class="ey-line"></div>
-  </div>
+    <!-- ══════════════════════════════════════════
+         SLIDE 2 — WHAT IS A CONDITION
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">المفهوم الأساسي</div>
+        <h2 class="s-title">الشرط — Condition</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">الكمبيوتر مش بيفكر زيك. بس عنده حاجة واحدة قوية جداً: يسأل سؤال إجابته إما صح أو غلط — مفيش "ربما".</p>
+          <div class="def" style="margin-bottom:20px;">
+            <div class="def-term">Condition</div>
+            <div class="def-text">جملة بتنتج <strong>True (صح)</strong> أو <strong>False (غلط)</strong> فقط. الكمبيوتر بيستخدم الإجابة دي عشان يختار <strong>أي مسار ينفذ</strong>.</div>
+          </div>
+          <div class="g3">
+            <div class="card">
+              <div class="card-tag">مثال بسيط</div>
+              <div class="card-body" style="font-size:.88rem;"><span class="hl">الجو بارد؟</span><br>True → ألبس جاكيت<br>False → لا تلبس</div>
+            </div>
+            <div class="card">
+              <div class="card-tag">مثال رقمي</div>
+              <div class="card-body" style="font-size:.88rem;"><span class="hl">السن &gt; 18؟</span><br>True → يدخل<br>False → ممنوع</div>
+            </div>
+            <div class="card">
+              <div class="card-tag">مثال من الحياة</div>
+              <div class="card-body" style="font-size:.88rem;"><span class="hl">الكارت صح؟</span><br>True → الباب يفتح<br>False → يقفل</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <div class="legend-row" id="legend-row"></div>
+    <!-- ══════════════════════════════════════════
+         SLIDE 3 — ANATOMY IF/THEN/ELSE
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">تشريح الجملة الشرطية</div>
+        <h2 class="s-title">IF · THEN · ELSE</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub" style="margin-bottom:18px;">كل جملة شرطية في البرمجة مبنية من ٣ أجزاء — حتى لو مكتوبة بأي لغة.</p>
+          <div class="anatomy" style="margin-bottom:18px;">
+            <div class="ana-part">
+              <div class="ana-kw kw-if">IF</div>
+              <div class="ana-name">الشرط</div>
+              <div class="ana-desc">السؤال — إجابته True أو False</div>
+            </div>
+            <div class="ana-arr">→</div>
+            <div class="ana-part">
+              <div class="ana-kw kw-then">THEN</div>
+              <div class="ana-name">لو صح</div>
+              <div class="ana-desc">اللي بيحصل لو True</div>
+            </div>
+            <div class="ana-arr">→</div>
+            <div class="ana-part">
+              <div class="ana-kw kw-else">ELSE</div>
+              <div class="ana-name">لو غلط</div>
+              <div class="ana-desc">اللي بيحصل لو False</div>
+            </div>
+          </div>
+          <div class="code">
+<span class="kw">IF</span>   <span class="cd">درجة الطالب &gt;= 50</span>
+<span class="kw">THEN</span> <span class="ac">اطبع "ناجح"</span>
+<span class="kw">ELSE</span> <span class="ac">اطبع "راسب"</span>
+          </div>
+          <div class="recall">
+            <div class="recall-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <div class="recall-body">
+              <p><strong>ربط بـ Level 0:</strong> الـ Process في IPO هو بالظبط الـ IF/THEN/ELSE — الكمبيوتر بياخد الـ Input، يفحص الشرط، وبيطلع الـ Output المناسب.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <div class="tree-root">
-    <div class="levels-grid" id="levels-grid"></div>
-  </div>
+    <!-- ══════════════════════════════════════════
+         SLIDE 4 — TYPE 1: SIMPLE IF
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">النوع الأول</div>
+        <h2 class="s-title">Simple IF</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">شرط واحد — لو صح نفذ، لو غلط ملوش. مفيش ELSE.</p>
+          <div class="code" style="margin-bottom:18px;">
+<span class="kw">IF</span> <span class="cd">الجو بارد</span>
+  <span class="ac">→ ألبس جاكيت</span>
+<span class="cm">// لو مش بارد → مش هيحصل حاجة</span>
+          </div>
+          <div class="g3">
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 1</span><span class="excard-title">التنبيه على الهاتف</span></div>
+              <div class="excard-body">
+                <div class="excard-scenario">الهاتف يعمل تنبيه بس لو في رسالة جديدة.</div>
+                <div class="code" style="font-size:.75rem;padding:10px 12px;">
+<span class="kw">IF</span> <span class="cd">في رسالة جديدة</span>
+  <span class="ac">→ اعمل تنبيه</span>
+                </div>
+              </div>
+            </div>
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 2</span><span class="excard-title">الضوء في السيارة</span></div>
+              <div class="excard-body">
+                <div class="excard-scenario">الضوء التحذيري يولع بس لو البنزين وصل للحد الأدنى.</div>
+                <div class="code" style="font-size:.75rem;padding:10px 12px;">
+<span class="kw">IF</span> <span class="cd">البنزين &lt; 10%</span>
+  <span class="ac">→ ولع التحذير</span>
+                </div>
+              </div>
+            </div>
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 3</span><span class="excard-title">حفظ تلقائي</span></div>
+              <div class="excard-body">
+                <div class="excard-scenario">التطبيق يحفظ تلقائي بس لو في تغييرات جديدة.</div>
+                <div class="code" style="font-size:.75rem;padding:10px 12px;">
+<span class="kw">IF</span> <span class="cd">في تغييرات</span>
+  <span class="ac">→ احفظ تلقائي</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <footer class="site-footer">Zahra Essam</footer>
-</div>
+    <!-- ══════════════════════════════════════════
+         SLIDE 5 — TYPE 2: IF / ELSE
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">النوع الثاني</div>
+        <h2 class="s-title">IF / ELSE</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">شرط بخيارين — مفيش طريق تالت. لازم تختار واحد من الاتنين.</p>
+          <div class="code" style="margin-bottom:18px;">
+<span class="kw">IF</span> <span class="cd">الكارت صح</span>
+  <span class="ac">→ افتح الباب</span>
+<span class="kw">ELSE</span>
+  <span class="ac">→ اقفل الباب وابعت تحذير</span>
+          </div>
+          <div class="g2" style="margin-bottom:14px;">
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 4</span><span class="excard-title">تسجيل الدخول</span></div>
+              <div class="excard-body">
+                <div class="code" style="font-size:.75rem;padding:10px 12px;">
+<span class="kw">IF</span> <span class="cd">الباسورد صح</span>
+  <span class="ac">→ ادخل للحساب</span>
+<span class="kw">ELSE</span>
+  <span class="ac">→ اطبع "خطأ"</span>
+                </div>
+              </div>
+            </div>
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 5</span><span class="excard-title">نتيجة الامتحان</span></div>
+              <div class="excard-body">
+                <div class="code" style="font-size:.75rem;padding:10px 12px;">
+<span class="kw">IF</span> <span class="cd">الدرجة &gt;= 50</span>
+  <span class="ac">→ "ناجح"</span>
+<span class="kw">ELSE</span>
+  <span class="ac">→ "راسب"</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="recall">
+            <div class="recall-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="recall-body"><p>الـ IF/ELSE <strong>لازم ينفذ حاجة</strong> — مش زي الـ Simple IF. الكمبيوتر مش ممكن "ميعملش حاجة" هنا.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 6 — TYPE 3: IF / ELSE IF / ELSE
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">النوع الثالث</div>
+        <h2 class="s-title">IF / ELSE IF / ELSE</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">أكتر من خيار — بيفحص الشروط بالترتيب لحد ما يلاقي الأول اللي صح.</p>
+          <div class="code" style="margin-bottom:16px;">
+<span class="kw">IF</span>      <span class="cd">بارد جداً</span>   <span class="ac">→ ألبس معطف</span>
+<span class="kw">ELSE IF</span> <span class="cd">بارد شوية</span>  <span class="ac">→ ألبس جاكيت</span>
+<span class="kw">ELSE IF</span> <span class="cd">دافي</span>        <span class="ac">→ ألبس هودي</span>
+<span class="kw">ELSE</span>               <span class="ac">→ ألبس تيشرت</span>
+          </div>
+          <div class="g3">
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 6</span><span class="excard-title">فئة العمر</span></div>
+              <div class="excard-body">
+                <div class="code" style="font-size:.72rem;padding:8px 10px;">
+<span class="kw">IF</span> <span class="cd">السن &lt; 13</span>  <span class="ac">→ أطفال</span>
+<span class="kw">ELSE IF</span> <span class="cd">السن &lt; 18</span>  <span class="ac">→ مراهق</span>
+<span class="kw">ELSE</span>  <span class="ac">→ بالغ</span>
+                </div>
+              </div>
+            </div>
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 7</span><span class="excard-title">تقدير الدرجة</span></div>
+              <div class="excard-body">
+                <div class="code" style="font-size:.72rem;padding:8px 10px;">
+<span class="kw">IF</span> <span class="cd">&gt;= 90</span>  <span class="ac">→ ممتاز</span>
+<span class="kw">ELSE IF</span> <span class="cd">&gt;= 75</span>  <span class="ac">→ جيد جداً</span>
+<span class="kw">ELSE IF</span> <span class="cd">&gt;= 60</span>  <span class="ac">→ جيد</span>
+<span class="kw">ELSE</span>  <span class="ac">→ راسب</span>
+                </div>
+              </div>
+            </div>
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 8</span><span class="excard-title">مستوى البطارية</span></div>
+              <div class="excard-body">
+                <div class="code" style="font-size:.72rem;padding:8px 10px;">
+<span class="kw">IF</span> <span class="cd">&gt;= 80%</span>  <span class="ac">→ ممتاز</span>
+<span class="kw">ELSE IF</span> <span class="cd">&gt;= 20%</span>  <span class="ac">→ عادي</span>
+<span class="kw">ELSE</span>  <span class="ac">→ اشحن</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 7 — TYPE 4: NESTED IF
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">النوع الرابع</div>
+        <h2 class="s-title">Nested IF</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">شرط جوا شرط — بتفحص شرط ثاني بس لو الأول اتحقق.</p>
+          <div class="code" style="margin-bottom:16px;">
+<span class="kw">IF</span> <span class="cd">عندي فلوس</span>
+  <span class="ind1"><span class="kw">IF</span> <span class="cd">المطعم مفتوح</span></span>
+  <span class="ind2"><span class="ac">→ اطلب أكل</span></span>
+  <span class="ind1"><span class="kw">ELSE</span></span>
+  <span class="ind2"><span class="ac">→ اعمل أكل في البيت</span></span>
+<span class="kw">ELSE</span>
+  <span class="ac">→ مش هتاكل برا</span>
+          </div>
+          <div class="g2">
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 9</span><span class="excard-title">لعبة — الأرواح والنقاط</span></div>
+              <div class="excard-body">
+                <div class="code" style="font-size:.73rem;padding:9px 11px;">
+<span class="kw">IF</span> <span class="cd">لمس حاجز</span>
+  <span class="ind1"><span class="ac">نقص روح</span></span>
+  <span class="ind1"><span class="kw">IF</span> <span class="cd">أرواح = 0</span></span>
+  <span class="ind2"><span class="ac">→ Game Over</span></span>
+  <span class="ind1"><span class="kw">ELSE</span></span>
+  <span class="ind2"><span class="ac">→ كمّل اللعبة</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="excard">
+              <div class="excard-head"><span class="excard-num">Ex 10</span><span class="excard-title">الخصم في التسوق</span></div>
+              <div class="excard-body">
+                <div class="code" style="font-size:.73rem;padding:9px 11px;">
+<span class="kw">IF</span> <span class="cd">الطلب &gt; 500</span>
+  <span class="ind1"><span class="kw">IF</span> <span class="cd">عنده كوبون</span></span>
+  <span class="ind2"><span class="ac">→ خصم 30%</span></span>
+  <span class="ind1"><span class="kw">ELSE</span></span>
+  <span class="ind2"><span class="ac">→ خصم 15%</span></span>
+<span class="kw">ELSE</span>
+  <span class="ac">→ مفيش خصم</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 8 — ALL 4 TYPES SUMMARY
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">مراجعة الأنواع</div>
+        <h2 class="s-title">الأربعة أنواع مع بعض</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <div class="g2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-tag">النوع 1 · Simple IF</div>
+              <div class="card-title">فعل أو لا</div>
+              <div class="card-body">لو الشرط صح نفذ — لو غلط مش هيحصل حاجة.</div>
+              <div class="card-code"><span class="kw">IF</span> بارد → جاكيت</div>
+            </div>
+            <div class="card">
+              <div class="card-tag">النوع 2 · IF / ELSE</div>
+              <div class="card-title">خيار أو خيار</div>
+              <div class="card-body">لازم تنفذ حاجة — مفيش "ملوش". صح هنا أو غلط هناك.</div>
+              <div class="card-code"><span class="kw">IF</span> صح → A &nbsp;<span class="kw">ELSE</span> → B</div>
+            </div>
+            <div class="card">
+              <div class="card-tag">النوع 3 · IF / ELSE IF / ELSE</div>
+              <div class="card-title">خيارات متعددة</div>
+              <div class="card-body">بيفحص بالترتيب — أول شرط صح هو اللي بيتنفذ.</div>
+              <div class="card-code"><span class="kw">IF</span> A → 1 &nbsp;<span class="kw">ELSE IF</span> B → 2 &nbsp;<span class="kw">ELSE</span> → 3</div>
+            </div>
+            <div class="card">
+              <div class="card-tag">النوع 4 · Nested IF</div>
+              <div class="card-title">شرط جوا شرط</div>
+              <div class="card-body">بتفحص شرط تاني بس لو الأول اتحقق — للقرارات المعقدة.</div>
+              <div class="card-code"><span class="kw">IF</span> A → <span class="kw">IF</span> B → نفذ</div>
+            </div>
+          </div>
+          <div class="recall">
+            <div class="recall-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            </div>
+            <div class="recall-body"><p>الأنواع دي مش منفصلة — في أي برنامج حقيقي هتلاقي الأربعة مع بعض.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 9 — REAL WORLD EX: SMART LIGHT
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">مثال متكامل — ١</div>
+        <h2 class="s-title">الإضاءة الذكية</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">نفس الغرفة — الكمبيوتر بيقرر مستوى النور حسب الوقت والستائر.</p>
+          <div class="code" style="margin-bottom:16px;">
+<span class="kw">IF</span> <span class="cd">الوقت بالنهار</span>
+  <span class="ind1"><span class="kw">IF</span> <span class="cd">الستارة مفتوحة</span></span>
+  <span class="ind2"><span class="ac">→ وفّر الضوء (مفيش إضاءة)</span></span>
+  <span class="ind1"><span class="kw">ELSE</span></span>
+  <span class="ind2"><span class="ac">→ نور خفيف</span></span>
+<span class="kw">ELSE</span> <span class="cm">// بالليل</span>
+  <span class="ac">→ نور كامل</span>
+          </div>
+          <div class="g3">
+            <div class="card" style="text-align:center;">
+              <div class="card-tag">سيناريو 1</div>
+              <div class="card-title">نهار + ستارة مفتوحة</div>
+              <div class="outs" style="justify-content:center;"><span class="out y">مفيش إضاءة</span></div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="card-tag">سيناريو 2</div>
+              <div class="card-title">نهار + ستارة مقفولة</div>
+              <div class="outs" style="justify-content:center;"><span class="out m">نور خفيف</span></div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="card-tag">سيناريو 3</div>
+              <div class="card-title">بالليل</div>
+              <div class="outs" style="justify-content:center;"><span class="out b">نور كامل</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 10 — REAL WORLD EX: DELIVERY APP
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">مثال متكامل — ٢</div>
+        <h2 class="s-title">تطبيق التوصيل</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">التطبيق بيحدد رسوم التوصيل وإمكانية الطلب حسب أكتر من عامل.</p>
+          <div class="code" style="margin-bottom:14px;">
+<span class="kw">IF</span> <span class="cd">المطعم مفتوح</span>
+  <span class="ind1"><span class="kw">IF</span> <span class="cd">المسافة &lt; 5 كم</span></span>
+  <span class="ind2"><span class="ac">→ توصيل مجاني</span></span>
+  <span class="ind1"><span class="kw">ELSE IF</span> <span class="cd">المسافة &lt; 15 كم</span></span>
+  <span class="ind2"><span class="ac">→ رسوم 15 جنيه</span></span>
+  <span class="ind1"><span class="kw">ELSE</span></span>
+  <span class="ind2"><span class="ac">→ مش بيوصل</span></span>
+<span class="kw">ELSE</span>
+  <span class="ac">→ اطبع "المطعم مغلق"</span>
+          </div>
+          <div class="g2">
+            <div class="card">
+              <div class="card-tag">الأنواع المستخدمة</div>
+              <div class="card-body" style="font-size:.88rem;">
+                Nested IF + ELSE IF + ELSE<br>
+                كلهم مع بعض في برنامج واحد.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-tag">الربط بـ Level 0</div>
+              <div class="card-body" style="font-size:.88rem;">
+                Input: الموقع + حالة المطعم<br>
+                Process: الـ Logic<br>
+                Output: قرار التوصيل
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 11 — REAL WORLD EX: SMART TV
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">مثال متكامل — ٣</div>
+        <h2 class="s-title">التلفزيون الذكي</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <p class="s-sub">التلفزيون بيحدد يشغل إيه حسب الوقت وعدد الناس في الأوضة.</p>
+          <div class="code" style="margin-bottom:14px;">
+<span class="kw">IF</span> <span class="cd">الوقت &lt; 9 مساءً</span>
+  <span class="ind1"><span class="kw">IF</span> <span class="cd">في أطفال في الأوضة</span></span>
+  <span class="ind2"><span class="ac">→ قناة أطفال</span></span>
+  <span class="ind1"><span class="kw">ELSE</span></span>
+  <span class="ind2"><span class="ac">→ الأخبار</span></span>
+<span class="kw">ELSE IF</span> <span class="cd">الوقت &lt; 12 ليل</span>
+  <span class="ac">→ أفلام</span>
+<span class="kw">ELSE</span>
+  <span class="ac">→ وفّر الطاقة (Standby)</span>
+          </div>
+          <div class="g3">
+            <div class="card" style="text-align:center;"><div class="card-tag">قبل 9م · أطفال موجودين</div><div class="outs" style="justify-content:center;"><span class="out b">قناة أطفال</span></div></div>
+            <div class="card" style="text-align:center;"><div class="card-tag">قبل 9م · بالغين فقط</div><div class="outs" style="justify-content:center;"><span class="out b">الأخبار</span></div></div>
+            <div class="card" style="text-align:center;"><div class="card-tag">بعد 12 ليل</div><div class="outs" style="justify-content:center;"><span class="out m">Standby</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 12 — THE BIG PICTURE BRIDGE
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-dark">
+      <div class="si">
+        <div class="s-eyebrow light">الصورة الكاملة</div>
+        <h2 class="s-title light">ليه بنتعلم الـ Logic دلوقتي؟</h2>
+        <div class="s-rule dark"></div>
+        <div class="scroll-content">
+          <p class="s-sub light" style="margin-bottom:22px;">مش بتحفظ قواعد — بتبني طريقة تفكير هتستخدمها في كل حاجة جاية.</p>
+          <div class="g2" style="margin-bottom:14px;">
+            <div class="dcard">
+              <div class="dcard-label">من Level 0</div>
+              <div class="dcard-title">IPO Cycle</div>
+              <div class="dcard-body">الـ Logic هي قلب الـ Process — بتحدد إيه اللي هيحصل بالـ Input.</div>
+            </div>
+            <div class="dcard">
+              <div class="dcard-label">من S1</div>
+              <div class="dcard-title">الكمبيوتر بينفذ تعليمات</div>
+              <div class="dcard-body">الـ IF/ELSE هي التعليمات اللي بتحدد أي مسار ينفذ.</div>
+            </div>
+            <div class="dcard">
+              <div class="dcard-label">للـ M2 القادم</div>
+              <div class="dcard-title">Problem Solving</div>
+              <div class="dcard-body">هتحتاج الـ Logic عشان تقرر: "لو المشكلة كذا، الحل هيكون كذا".</div>
+            </div>
+            <div class="dcard">
+              <div class="dcard-label">للـ Level 2</div>
+              <div class="dcard-title">Algorithm Design</div>
+              <div class="dcard-body">كل Decision Shape في الـ Flowchart هو IF/ELSE بالظبط.</div>
+            </div>
+          </div>
+          <div style="background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.3);border-radius:var(--r);padding:16px 20px;">
+            <p style="font-size:.9rem;color:#C8D8F0;line-height:1.75;">
+              كل تطبيق بتستخدمه — من إن الزر اتضغط أو لأ، لحد النتيجة اللي بتظهر — <strong style="color:#fff;">مبني على IF/THEN/ELSE</strong>. اللي اتعلمته النهارده هو نفس اللي الـ engineers بيكتبوه في كل السوفتوير.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 13 — CONCLUSION
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si">
+        <div class="s-eyebrow">الخلاصة</div>
+        <h2 class="s-title">اللي اتعلمناه النهارده</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content">
+          <div class="conc" style="margin-bottom:20px;">
+            <div class="conc-label">الـ Logic — في ٥ نقاط</div>
+            <ul class="conc-list">
+              <li>الشرط سؤال إجابته True أو False فقط — مفيش "ربما"</li>
+              <li>IF → بتسأل · THEN → لو صح · ELSE → لو غلط</li>
+              <li>في 4 أنواع: Simple / IF-ELSE / ELSE-IF / Nested — كل نوع ليه وقته</li>
+              <li>الشروط ممكن تتداخل جوا بعض عشان تغطي كل الاحتمالات</li>
+              <li>الـ Logic هي اللي بتحوّل التعليمات لقرارات ذكية</li>
+            </ul>
+          </div>
+          <div class="g3">
+            <div class="card" style="text-align:center;">
+              <div class="card-tag">الربط بـ Level 0</div>
+              <div class="card-body" style="font-size:.85rem;">الـ Logic هي الـ Process في IPO</div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="card-tag">الربط بـ S1</div>
+              <div class="card-body" style="font-size:.85rem;">من "الكمبيوتر بيقرر" لـ "إزاي بيقرر"</div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="card-tag">الجاي</div>
+              <div class="card-body" style="font-size:.85rem;">Problem Solving + Flowcharts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 14 — QUIZ
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-quiz">
+      <div class="si">
+        <div class="s-eyebrow">اختبر فهمك</div>
+        <h2 class="s-title">٦ أسئلة</h2>
+        <div class="s-rule"></div>
+        <div class="scroll-content" id="quizContent">
+          <!-- built by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SLIDE 15 — NEXT SESSION
+    ══════════════════════════════════════════ -->
+    <div class="slide sl-content">
+      <div class="si" style="justify-content:center;gap:24px;">
+        <div>
+          <div class="s-eyebrow">انتهت الحصة</div>
+          <h2 class="s-title">الحصة الجاية</h2>
+          <div class="s-rule"></div>
+        </div>
+        <div class="next-card">
+          <div class="next-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div>
+            <div class="next-label">Module 2 · Session 1</div>
+            <div class="next-title">What is Problem Solving?</div>
+            <div class="next-desc">هنشوف إزاي نقسم المشكلة الكبيرة لخطوات صغيرة — وهنستخدم الـ Logic اللي اتعلمناه النهارده في كل خطوة.</div>
+          </div>
+        </div>
+        <div class="recall">
+          <div class="recall-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="recall-body">
+            <p>تذكر: الـ Logic مش مجرد كود — هي طريقة تفكير. في الحصة الجاية هتشوفها في حل المشكلات الحقيقية.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /slides -->
+
+  <!-- NAV BAR -->
+  <nav class="nav">
+    <button class="nav-btn" id="prevBtn" disabled>السابق</button>
+    <div class="nav-meta">
+      <div class="nav-counter" id="counter">1 / 16</div>
+      <div class="nav-dots" id="dots"></div>
+    </div>
+    <button class="nav-btn primary" id="nextBtn">التالي</button>
+  </nav>
+
+</div><!-- /pres -->
 
 <script>
-const IC={
-  monitor:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-  brain:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 01-4.96-.44 2.5 2.5 0 01-2.96-3.08 3 3 0 01-.34-5.58 2.5 2.5 0 011.32-4.24 2.5 2.5 0 014.44-1.66z"/><path d="M14.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 004.96-.44 2.5 2.5 0 002.96-3.08 3 3 0 00.34-5.58 2.5 2.5 0 00-1.32-4.24 2.5 2.5 0 00-4.44-1.66z"/></svg>`,
-  design:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.5 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/></svg>`,
-  scratch:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
-  python:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-  mindmap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 9V3M3 12h6M15 12h6M12 15v6"/></svg>`,
-  exam:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>`,
-  chev:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
-};
+(function(){
+  const QUIZ_DATA = [
+    {q:'إيه اللي بيميّز الـ Condition عن أي تعليمة تانية؟',opts:['بتنتج True أو False بس','بتنفذ أكتر من أمر في نفس الوقت','بتكرر نفس الخطوة','بتخزن بيانات'],correct:0,fb:'الـ Condition دايماً بتنتج True أو False — ده اللي بيخلي الكمبيوتر يقدر يقرر.'},
+    {q:'في مثال الخصم: الطلب 300 جنيه ومفيش كوبون. الخصم كام؟',opts:['30%','15%','5%','مفيش خصم'],correct:2,fb:'300 > 200 بس < 500 → هيدخل الـ ELSE IF ويطبق 5%.'},
+    {q:'إيه الفرق الأساسي بين Simple IF و IF/ELSE؟',opts:['الـ Simple IF دايماً بيتنفذ','الـ Simple IF ملوش تصرف لو False، الـ IF/ELSE عنده مسار في الحالتين','الـ IF/ELSE أسرع','مفيش فرق'],correct:1,fb:'الـ Simple IF بيتجاهل الـ False. الـ IF/ELSE لازم ينفذ حاجة في الحالتين.'},
+    {q:'في مثال التلفزيون الذكي — الساعة 10 بالليل. إيه اللي بيشتغل؟',opts:['قناة أطفال','الأخبار','أفلام','Standby'],correct:2,fb:'10 مساءً > 9م و < 12 ليل → هيدخل الـ ELSE IF ويشغل أفلام.'},
+    {q:'ليه بنستخدم Nested IF؟',opts:['عشان نسرع البرنامج','عشان نفحص شرط تاني بس لو الأول اتحقق','عشان نتخلص من الـ ELSE','عشان نكتب كود أقل'],correct:1,fb:'الـ Nested IF بيخليك تفحص شرط تاني جوا حالة الـ True.'},
+    {q:'الـ Logic في البرمجة بترتبط بإيه من IPO Cycle؟',opts:['بالـ Output بس','بالـ Input بس','بالـ Process','بالـ Hardware'],correct:2,fb:'الـ Logic هي قلب الـ Process — هي اللي بتحدد إيه اللي هيحصل بالـ Input.'}
+  ];
 
-const DATA=[
-  {
-    id:0,num:'Level 0',name:'Digital Foundations',color:'#6366F1',icon:'monitor',
-    modules:[
-      {
-        name:'The Computer World',
-        sessions:[
-          {t:'What is a Computer?',     link:'https://zahraessam.github.io/CF-Ch1_Lesson1-What_is_a_computer-/'},
-          {t:'Hardware vs Software',    link:'https://zahraessam.github.io/CF-Ch1_Lesson2-Hardware_vs_Software/'},
-          {t:'The IPO Cycle',           link:'https://zahraessam.github.io/-CF-Ch1_Lesson3-IPO_Cycle/'},
-          {t:'Data vs Information',     link:'https://zahraessam.github.io/CF-Ch1_Lesson4-Data_vs_Information/'},
-        ]
-      },
-      {
-        name:'Language of Electricity',
-        sessions:[
-          {t:'History & Transistors',   link:'https://zahraessam.github.io/CF-CH2_L/'},
-          {t:'Binary Language',         link:'https://zahraessam.github.io/CF-CH2_L2/'},
-          {t:'Bits & Bytes',            link:'https://zahraessam.github.io/CF-CH2_L3/'},
-          {t:'Compilers',               link:'https://zahraessam.github.io/CF-CH2_L4/'},
-        ]
-      },
-    ],
-    summary:{mindmap:'https://zahraessam.github.io/CF-CH1_Mindmap/',exam:'https://zahraessam.github.io/CF-CH1_Test/'},
-    next:'Level 1 — Think like a programmer before writing code'
-  },
-  {
-    id:1,num:'Level 1',name:'Computational Thinking',color:'#2563EB',icon:'brain',
-    modules:[
-      {
-        name:'Programming & Logic Mindset',
-        // S1 = overview of all 3 concepts (the uploaded session)
-        // S2 = deeper dive into Logic & Conditions only
-        sessions:[
-          {t:'Programming · Logic · Problem Solving',  link:null}, // S1 — big picture overview
-          {t:'Logic & Conditions in Depth',            link:null}, // S2 — IF/ELSE, compound conditions
-        ]
-      },
-      {
-        name:'Problem Solving & Comp. Thinking',
-        // S1 = decomposition + what is PS
-        // S2 = sequencing + patterns
-        // S3 = capstone: apply all 3 together
-        sessions:[
-          {t:'What is Problem Solving?',               link:null}, // S1
-          {t:'Sequencing & Pattern Recognition',       link:null}, // S2
-          {t:'Capstone — Apply It All',                link:null}, // S3 — ties back to Level 1 Module 1
-        ]
-      },
-    ],
-    summary:{mindmap:null,exam:null},
-    next:'Level 2 — Design solutions with flowcharts & pseudocode'
-  },
-  {
-    id:2,num:'Level 2',name:'Algorithm Design',color:'#059669',icon:'design',
-    modules:[
-      {
-        name:'Algorithms',
-        sessions:[
-          {t:'What is an Algorithm?',   link:null},
-          {t:'Everyday Examples',       link:null},
-          {t:'Writing Algorithm Steps', link:null},
-        ]
-      },
-      {
-        name:'Flowcharts',
-        sessions:[
-          {t:'Start / End / Process',   link:null},
-          {t:'Arrows & Flow',           link:null},
-          {t:'Decision Symbols',        link:null},
-          {t:'Yes / No Branches',       link:null},
-        ]
-      },
-      {
-        name:'Pseudocode',
-        sessions:[
-          {t:'START / END / I/O',       link:null},
-          {t:'IF / ELSE',               link:null},
-          {t:'Design Workshop',         link:null},
-          {t:'Assessment Project',      link:null},
-        ]
-      },
-    ],
-    summary:{mindmap:null,exam:null},
-    next:'Level 3 — Apply logic visually using Scratch'
-  },
-  {
-    id:3,num:'Level 3',name:'Visual Programming',color:'#D97706',icon:'scratch',
-    modules:[
-      {
-        name:'Scratch Basics',
-        sessions:[
-          {t:'The Scratch Interface',   link:null},
-          {t:'Motion Blocks',           link:null},
-          {t:'Events',                  link:null},
-          {t:'Looks & Sounds',          link:null},
-        ]
-      },
-      {
-        name:'Core Concepts',
-        sessions:[
-          {t:'Variables & Score',       link:null},
-          {t:'Conditions: If / If-Else',link:null},
-          {t:'Loops: Repeat & Forever', link:null},
-          {t:'Broadcast Messages',      link:null},
-        ]
-      },
-      {
-        name:'Projects',
-        sessions:[
-          {t:'Mini Game',               link:null},
-          {t:'Interactive Story',       link:null},
-          {t:'Advanced Game Features',  link:null},
-          {t:'Final Scratch Project',   link:null},
-        ]
-      },
-    ],
-    summary:{mindmap:null,exam:null},
-    next:'Level 4 — Move from blocks to real Python code'
-  },
-  {
-    id:4,num:'Level 4',name:'Text Programming',color:'#7C3AED',icon:'python',
-    modules:[
-      {
-        name:'Python Fundamentals',
-        sessions:[
-          {t:'From Blocks to Code',     link:null},
-          {t:'Variables in Python',     link:null},
-          {t:'print() & input()',       link:null},
-        ]
-      },
-      {
-        name:'Logic & Control Flow',
-        sessions:[
-          {t:'if / else Conditions',    link:null},
-          {t:'for & while Loops',       link:null},
-          {t:'Functions',               link:null},
-        ]
-      },
-      {
-        name:'Projects',
-        sessions:[
-          {t:'Simple Calculator',       link:null},
-          {t:'Number Guessing Game',    link:null},
-          {t:'Final Python Project',    link:null},
-        ]
-      },
-    ],
-    summary:{mindmap:null,exam:null},
-    next:null
-  },
-];
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let cur = 0;
 
-function build(){
-  const grid=document.getElementById('levels-grid');
+  // build quiz
+  const qc = document.getElementById('quizContent');
+  QUIZ_DATA.forEach((q,qi)=>{
+    const wrap = document.createElement('div');
+    wrap.className='q-item';
+    wrap.innerHTML=`<div class="q-text"><span class="q-num">Q${qi+1}</span><span>${q.q}</span></div>
+    <div class="q-opts" id="qo-${qi}">${q.opts.map((o,oi)=>`<label class="q-opt"><input type="radio" name="q${qi}" value="${oi}"> ${o}</label>`).join('')}</div>
+    <div class="q-fb" id="qf-${qi}"></div>`;
+    qc.appendChild(wrap);
+  });
+  const btn=document.createElement('button');btn.className='q-submit';btn.textContent='احسب درجتي';qc.appendChild(btn);
+  const sb=document.createElement('div');sb.className='score-box';sb.id='sbox';qc.appendChild(sb);
 
-  DATA.forEach(lv=>{
-    const totalS=lv.modules.reduce((a,m)=>a+m.sessions.length,0);
-    const activeS=lv.modules.reduce((a,m)=>a+m.sessions.filter(s=>s.link).length,0);
-
-    const col=document.createElement('div');
-    col.className='lv-col';
-    col.style.setProperty('--c',lv.color);
-
-    /* level pill */
-    const pill=document.createElement('button');
-    pill.className='lv-pill';
-    pill.innerHTML=`
-      <div class="lv-ico">${IC[lv.icon]}</div>
-      <div class="lv-num">${lv.num}</div>
-      <div class="lv-name">${lv.name}</div>
-      <div class="lv-chev">${IC.chev}</div>`;
-
-    const trunk=document.createElement('div');
-    trunk.className='lv-trunk';
-
-    const modsStack=document.createElement('div');
-    modsStack.className='mods-stack';
-
-    lv.modules.forEach((mod)=>{
-      const activeM=mod.sessions.filter(s=>s.link).length;
-
-      const mwrap=document.createElement('div');
-      mwrap.className='mod-wrap';
-      mwrap.style.setProperty('--c',lv.color);
-
-      const mconn=document.createElement('div');
-      mconn.className='mod-conn';
-
-      const mpill=document.createElement('button');
-      mpill.className='mod-pill';
-      mpill.style.setProperty('--c',lv.color);
-      mpill.innerHTML=`
-        <div class="mod-header">
-          <div class="mod-dot"></div>
-          <div class="mod-name">${mod.name}</div>
-          <div class="mod-chev">${IC.chev}</div>
-        </div>
-        <div class="mod-cnt">${activeM}/${mod.sessions.length} sessions</div>`;
-
-      const mtrunk=document.createElement('div');
-      mtrunk.className='mod-trunk';
-
-      const sesList=document.createElement('div');
-      sesList.className='ses-list';
-      sesList.style.setProperty('--c',lv.color);
-
-      mod.sessions.forEach((ses,si)=>{
-        const hasL=!!ses.link;
-        const row=document.createElement('div');
-        row.className='ses-row';
-
-        /* connector dot above card */
-        const node=document.createElement('div');
-        node.className='ses-node';
-        const dot=document.createElement('div');
-        dot.className='ses-dot'+(hasL?'':' off');
-        node.appendChild(dot);
-
-        /* card: flex-direction:row-reverse places dot on west/left in RTL */
-        const card=document.createElement(hasL?'a':'div');
-        card.className='ses-card';
-        card.style.setProperty('--c',lv.color);
-        if(hasL){card.href=ses.link;card.target='_blank';card.rel='noopener';}
-
-        /* dot inside card on the left (west) */
-        const cdot=document.createElement('div');
-        cdot.className='ses-card-dot';
-
-        const body=document.createElement('div');
-        body.className='ses-body';
-        body.innerHTML=`<div class="ses-n">S${si+1}</div><div class="ses-t">${ses.t}</div>`;
-
-        card.appendChild(cdot);
-        card.appendChild(body);
-
-        row.appendChild(node);
-        row.appendChild(card);
-        sesList.appendChild(row);
+  btn.addEventListener('click',()=>{
+    let score=0,all=true;
+    QUIZ_DATA.forEach((q,qi)=>{
+      const sel=document.querySelector(`input[name="q${qi}"]:checked`);
+      if(!sel){all=false;return;}
+      const val=parseInt(sel.value);
+      document.querySelectorAll(`#qo-${qi} .q-opt`).forEach((l,li)=>{
+        l.style.pointerEvents='none';
+        if(li===q.correct)l.classList.add('correct');
+        else if(li===val&&val!==q.correct)l.classList.add('wrong');
       });
-
-      mpill.addEventListener('click',()=>{
-        const o=mwrap.classList.contains('on');
-        mwrap.classList.toggle('on',!o);
-        mpill.classList.toggle('on',!o);
-      });
-
-      mwrap.appendChild(mconn);
-      mwrap.appendChild(mpill);
-      mwrap.appendChild(mtrunk);
-      mwrap.appendChild(sesList);
-      modsStack.appendChild(mwrap);
+      const fb=document.getElementById(`qf-${qi}`);
+      if(val===q.correct){score++;fb.className='q-fb show ok';fb.textContent='✓ '+q.fb;}
+      else{fb.className='q-fb show bad';fb.textContent='✗ '+q.fb;}
     });
+    if(!all){sb.className='score-box show fail';sb.innerHTML='<div class="score-msg" style="color:var(--red);">أجب على كل الأسئلة الأول.</div>';return;}
+    btn.disabled=true;
+    const pass=score>=4;
+    sb.className='score-box show '+(pass?'pass':'fail');
+    sb.innerHTML=`<div class="score-num">${score} / ${QUIZ_DATA.length}</div><div class="score-msg">${pass?'ممتاز — جاهز للـ Problem Solving.':'راجع الأمثلة تاني وخصوصاً النوع اللي غلطت فيه.'}</div>`;
+  });
 
-    /* level summary */
-    const lvSum=document.createElement('div');
-    lvSum.className='lv-summary';
-    lvSum.style.setProperty('--c',lv.color);
-    const sumConn=document.createElement('div');sumConn.className='sum-conn';
-    const sumLabel=document.createElement('div');sumLabel.className='sum-label';sumLabel.textContent='Level Review';
-    const sumBadges=document.createElement('div');sumBadges.className='sum-badges';
+  // dots
+  const dotsEl=document.getElementById('dots');
+  for(let i=0;i<total;i++){const d=document.createElement('div');d.className='nd';d.addEventListener('click',()=>goTo(i));dotsEl.appendChild(d);}
 
-    const mm=document.createElement(lv.summary.mindmap?'a':'div');
-    mm.className='bdg mm'+(lv.summary.mindmap?'':' off');
-    if(lv.summary.mindmap){mm.href=lv.summary.mindmap;mm.target='_blank';mm.rel='noopener';}
-    mm.innerHTML=`<div class="bdg-ico">${IC.mindmap}</div><div class="bdg-lbl">Mind Map</div>`;
+  function goTo(n){
+    slides[cur].classList.remove('active');slides[cur].classList.add('out');
+    setTimeout(()=>slides[cur].classList.remove('out'),350);
+    cur=n;
+    slides[cur].classList.add('active');
+    // reset scroll
+    const sc=slides[cur].querySelector('.scroll-content');
+    if(sc)sc.scrollTop=0;
+    update();
+  }
 
-    const ex=document.createElement(lv.summary.exam?'a':'div');
-    ex.className='bdg ex'+(lv.summary.exam?'':' off');
-    if(lv.summary.exam){ex.href=lv.summary.exam;ex.target='_blank';ex.rel='noopener';}
-    ex.innerHTML=`<div class="bdg-ico">${IC.exam}</div><div class="bdg-lbl">Level Exam</div>`;
-
-    sumBadges.appendChild(mm);sumBadges.appendChild(ex);
-    lvSum.appendChild(sumConn);lvSum.appendChild(sumLabel);lvSum.appendChild(sumBadges);
-
-    /* next hint */
-    const nextHint=document.createElement('div');
-    nextHint.className='lv-next';
-    nextHint.innerHTML=lv.next
-      ?`<strong>Next →</strong> ${lv.next}`
-      :`🎓 Final level`;
-
-    pill.addEventListener('click',()=>{
-      const o=col.classList.contains('on');
-      col.classList.toggle('on',!o);
-      pill.classList.toggle('on',!o);
-      if(o){
-        modsStack.querySelectorAll('.mod-wrap.on').forEach(m=>m.classList.remove('on'));
-        modsStack.querySelectorAll('.mod-pill.on').forEach(m=>m.classList.remove('on'));
-      }
+  function update(){
+    document.getElementById('counter').textContent=`${cur+1} / ${total}`;
+    document.getElementById('prevBtn').disabled=cur===0;
+    document.getElementById('nextBtn').disabled=cur===total-1;
+    document.getElementById('nextBtn').textContent=cur===total-1?'نهاية':'التالي';
+    document.getElementById('pbar').style.width=(cur/(total-1)*100)+'%';
+    dotsEl.querySelectorAll('.nd').forEach((d,i)=>{
+      d.classList.toggle('cur',i===cur);
+      d.classList.toggle('done',i<cur);
+      d.classList.remove('nd');d.classList.add('nd');
+      if(i===cur)d.classList.add('cur');
+      else if(i<cur)d.classList.add('done');
     });
+  }
 
-    col.appendChild(pill);
-    col.appendChild(trunk);
-    col.appendChild(modsStack);
-    col.appendChild(lvSum);
-    col.appendChild(nextHint);
-    grid.appendChild(col);
+  document.getElementById('prevBtn').addEventListener('click',()=>{if(cur>0)goTo(cur-1);});
+  document.getElementById('nextBtn').addEventListener('click',()=>{if(cur<total-1)goTo(cur+1);});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();if(cur<total-1)goTo(cur+1);}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();if(cur>0)goTo(cur-1);}
   });
 
-  setTimeout(()=>grid.querySelector('.lv-pill').click(),160);
-  buildLegend();
-  buildProgress();
-}
-
-function buildLegend(){
-  const row=document.getElementById('legend-row');
-  DATA.forEach(lv=>{
-    const d=document.createElement('div');d.className='leg-item';
-    d.innerHTML=`<div class="leg-dot" style="background:${lv.color}"></div><span>${lv.num}</span>`;
-    row.appendChild(d);
-  });
-  [{c:'#059669',l:'Mind Map'},{c:'#D97706',l:'Level Exam'},{c:'#94A3B8',l:'Coming soon'}].forEach(e=>{
-    const d=document.createElement('div');d.className='leg-item';
-    d.innerHTML=`<div class="leg-dot" style="background:${e.c}"></div><span>${e.l}</span>`;
-    row.appendChild(d);
-  });
-}
-
-function buildProgress(){
-  let total=0,active=0;
-  DATA.forEach(lv=>lv.modules.forEach(m=>m.sessions.forEach(s=>{total++;if(s.link)active++;})));
-  const pct=total?Math.round(active/total*100):0;
-  document.getElementById('prog-fill').style.width=pct+'%';
-  document.getElementById('prog-pct').textContent=pct+'%';
-  document.getElementById('prog-sub').textContent=`${active} of ${total} sessions available`;
-}
-
-build();
+  update();
+})();
 </script>
 </body>
 </html>
